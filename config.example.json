@@ -1,0 +1,16 @@
+{
+  "chzzk": {
+    "client_id": "여기에 치지직 Client ID",
+    "client_secret": "여기에 치지직 Client Secret",
+    "redirect_url": "https://localhost"
+  },
+  "rules": {
+    "1000": "give_item",
+    "3000": "sky",
+    "5000": "take_random_item"
+  },
+  "streamers": [
+    { "name": "스트리머A", "game_player": "A의 팰월드 캐릭터 이름" },
+    { "name": "스트리머B", "game_player": "B의 팰월드 캐릭터 이름" }
+  ]
+}
