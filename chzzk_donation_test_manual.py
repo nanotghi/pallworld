@@ -9,66 +9,36 @@
 주의: 이 스크립트는 아직 실제 치지직 계정으로 실행해 보지 못했다. 막히는 부분이 있으면 오류 화면을 확인할 것.
 """
 import asyncio
-import json
-import sys
-from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from chzzkpy import Client, Donation, UserPermission
 
-CONFIG_PATH = Path(__file__).with_name("config.json")
+from donation_rules import handle_donation, load_config, load_rules
+
 STATE = "abcd12345"
-
-
-def load_config() -> dict:
-    if not CONFIG_PATH.exists():
-        sys.exit(
-            "config.json 이 없습니다. config.example.json 을 복사해서 config.json 으로 만들고 값을 채워 주세요."
-        )
-    return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-
 
 CONFIG = load_config()
 CLIENT_ID = CONFIG["chzzk"]["client_id"]
 CLIENT_SECRET = CONFIG["chzzk"]["client_secret"]  # 외부에 공유 금지
 REDIRECT_URL = CONFIG["chzzk"].get("redirect_url", "https://localhost")
 
-# 공통 금액표: 금액이 '정확히 일치'할 때만 효과가 정해진다. 없으면 None (무시).
-RULES = {int(amount): effect for amount, effect in CONFIG.get("rules", {}).items()}
+# 공통 금액표: 금액이 '정확히 일치'할 때만 효과가 정해진다. 없으면 무시.
+RULES = load_rules(CONFIG)
 
 client = Client(CLIENT_ID, CLIENT_SECRET)
-
-
-def to_amount(value) -> int | None:
-    """후원 금액을 정수(원)로 바꾼다. 문서상 문자열이지만 실제로는 숫자인 사례가 있어 둘 다 처리한다."""
-    try:
-        return int(float(value))
-    except (TypeError, ValueError):
-        return None
 
 
 @client.event
 async def on_donation(donation: Donation):
     # chzzkpy 2.2.0 의 Donation 필드: type(CHAT/VIDEO), channel, donator_name, pay_amount, donation_text
-    nickname = donation.donator_name or "익명"
-    raw_amount = donation.pay_amount
-    amount = to_amount(raw_amount)
-    message = donation.donation_text or ""
-
-    if donation.type != "CHAT":
-        # 영상 후원 등은 효과 대상에서 뺀다. (참고 프로젝트와 같은 기준)
-        effect = None
-    else:
-        effect = RULES.get(amount) if amount is not None else None
-    result = effect if effect else "없음(무시)"
-
-    # raw 값도 같이 찍어서 pay_amount 가 '원 단위'인지 확인한다.
-    print(
-        f"[후원] 채널={donation.channel} / 종류={donation.type} / {nickname} / "
-        f"pay_amount={raw_amount!r} / {message} → 효과: {result}"
+    handle_donation(
+        RULES,
+        channel=donation.channel,
+        donation_type=donation.type,
+        nickname=donation.donator_name,
+        raw_amount=donation.pay_amount,
+        message=donation.donation_text,
     )
-
-    # TODO: 효과를 팰월드 모드로 보낸다. (HANDOFF.md 의 파일 프로토콜 참고)
 
 
 def extract_code(text: str) -> str:

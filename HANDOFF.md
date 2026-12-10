@@ -32,6 +32,7 @@
 - 후원은 치지직 **공식 API**(`chzzkpy` v2)로 받기로 했다. 비공식 방식(네이버 쿠키)은 계정 보호조치 위험이 있어서 쓰지 않는다.
 - `chzzk_donation_test_manual.py`: `chzzkpy` 2.2.0 소스와 대조해 후원 필드 이름을 고쳤다. (`donation.profile`/`message`는 없고 `donator_name`/`donation_text`가 맞다. 영상 후원(`type == VIDEO`)은 효과 없음 처리.) 가짜 후원 데이터로 금액표 매칭과 출력만 오프라인에서 확인했다. 실제 치지직 연결은 아직 확인 전.
 - 금액 규칙과 설정 파일 구조(`config.example.json`)는 설계 완료.
+- `fake_donation_test.py`: 치지직 없이 금액을 입력해 금액표 매칭을 시험한다. 공통 로직은 `donation_rules.py`. 이 작업 환경에서 실행 확인함. 사용자 PC(제작 PC)에 Python 3.13.17과 `chzzkpy` 2.2.0 설치 완료.
 
 **확인되지 않은 것 (중요)**
 - 후원이 실제로 콘솔에 찍히는지는 **한 번도 실행해 보지 못했다.** 이 작업 환경은 네트워크와 치지직 로그인이 불가능해서, 사용자 PC에서 테스트해야 한다.
