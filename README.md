@@ -9,6 +9,8 @@
 
 - `chzzk_donation_test_manual.py`: 치지직 공식 API로 후원을 받아서 금액표와 비교해 콘솔에 출력하는 테스트 스크립트 (아직 실제 실행 확인 전)
 - `fake_donation_test.py`: 치지직 없이 금액을 직접 입력해서 후원 처리(금액표 매칭)를 시험하는 가짜 후원 테스트
+- `mod/ChzzkDonation/`: 팰월드 UE4SS Lua 모드 (1단계: 1초마다 `heartbeat.txt`만 쓴다. 효과 없음)
+- `check_mod.py`: 모드가 게임 안에서 돌고 있는지 확인
 - `donation_rules.py`: 두 스크립트가 같이 쓰는 금액표 매칭·출력 코드
 - `config.example.json`: 설정 파일 예시
 

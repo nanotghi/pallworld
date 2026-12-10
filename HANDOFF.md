@@ -37,12 +37,13 @@
 **확인되지 않은 것 (중요)**
 - 후원이 실제로 콘솔에 찍히는지는 **한 번도 실행해 보지 못했다.** 이 작업 환경은 네트워크와 치지직 로그인이 불가능해서, 사용자 PC에서 테스트해야 한다.
 - 처음 만든 자동 로그인 방식(`client.login()`)은 사용자 PC에서 브라우저가 **흰 화면에서 멈췄다.** 그래서 수동 코드 입력 방식으로 바꿨다. 수동 방식도 아직 실행 확인 전이다.
-- 팰월드 Lua 모드는 아직 작성하지 않았다.
+- 팰월드 Lua 모드: `mod/ChzzkDonation/` 1단계(heartbeat·runtime-version만)를 작성했다. 이 작업 환경의 Lua 5.4에 `LoopAsync`를 흉내 낸 가짜 함수로 돌려서 파일이 써지는 것만 확인했다. **실제 팰월드/UE4SS에서는 아직 실행 확인 전.** `check_mod.py`로 heartbeat를 확인한다.
 - 불 붙이기를 구현하는 방법은 아직 모른다. 아는 한 어떤 참고 자료에도 없다.
 
 ## 환경 메모 (사용자 PC)
 
 - Windows, Steam 팰월드. 파이썬은 **3.13**을 쓴다.
+  - 제작 PC는 Windows 10 1803(빌드 17134)이라 python.org의 새 Python Install Manager(MSIX)가 설치되지 않았다. 예전 방식 `.exe` 설치 파일로 Python 3.13.17을 설치했다.
   - 3.15에서는 `aiohttp`, `pydantic-core` 빌드가 실패했다. (`py install 3.13` 후 `py -3.13 -m pip install chzzkpy`)
   - 실행은 `py -3.13 chzzk_donation_test_manual.py`
 - PC가 두 대다. 제작용 PC(오래된 Windows 10, 파이썬 미설치)와 방송용 PC(파이썬 3.13과 `chzzkpy` 설치됨).

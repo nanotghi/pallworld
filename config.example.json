@@ -4,6 +4,9 @@
     "client_secret": "여기에 치지직 Client Secret",
     "redirect_url": "https://localhost"
   },
+  "palworld": {
+    "mod_dir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Palworld\\Pal\\Binaries\\Win64\\ue4ss\\Mods\\ChzzkDonation"
+  },
   "rules": {
     "1000": "give_item",
     "3000": "sky",
